@@ -8,15 +8,16 @@ let socket: Socket | null = null;
 
 export const getSocket = () => {
   if (!socket) {
-    socket = io(`${API_BASE_URL}`, {
+    const newSocket = io(`${API_BASE_URL}`, {
       transports: ["websocket"],
     });
+    socket = newSocket;
 
-    socket.on("connect", () => {
-      console.log("✅ Connected", socket.id);
+    newSocket.on("connect", () => {
+      console.log("✅ Connected", newSocket.id);
     });
 
-    socket.on("connect_error", (err) => {
+    newSocket.on("connect_error", (err) => {
       console.log("❌ Socket Error", err.message);
     });
   }
