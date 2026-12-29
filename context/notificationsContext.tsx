@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { createContext, useContext, useState, useEffect } from "react";
 import { getSocket }  from "@/hooks/useStocket";
 import Cookies from "js-cookie";
@@ -24,7 +25,7 @@ interface NotificationContextType {
 
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/notifications";
+const BASE_URL = `${API_BASE_URL}/api/notifications`;
 
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<Notification[]>([]);

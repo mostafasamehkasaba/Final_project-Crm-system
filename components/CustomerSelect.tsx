@@ -1,8 +1,9 @@
 "use client"
 
+import { API_BASE_URL } from "@/lib/api";
 import { useState, useEffect } from "react"
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/clients/getAllClients"
+const BASE_URL = `${API_BASE_URL}/api/clients/getAllClients`
 
 interface Client {
     _id: string,

@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "@/lib/api";
+
 // services/purchaseInvoice.service.ts
 import type {
   PurchaseInvoice,
@@ -5,7 +7,7 @@ import type {
   UpdatePurchaseInvoiceDto,
 } from "@/types/purchaseInvoice.types";
 
-const BASE_URL = `https://back-end-crm-project.vercel.app/api/purchaseInvoices/`;
+const BASE_URL = `${API_BASE_URL}/api/purchaseInvoices/`;
 
 async function parseError(res: Response, fallback: string): Promise<never> {
   const body = await res.json().catch(() => null);

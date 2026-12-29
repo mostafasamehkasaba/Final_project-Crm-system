@@ -1,6 +1,7 @@
 "use client"
 
-const BASE_URL ="https://back-end-crm-project.vercel.app/api/company"
+import { API_BASE_URL } from "@/lib/api";
+const BASE_URL =`${API_BASE_URL}/api/company`
 
 export const  getSettings = async (token : string) =>{
    try{
@@ -21,7 +22,7 @@ export const  getSettings = async (token : string) =>{
 
 export const updatedCompantInfo = async (token: string, formData: FormData) => {
   try {
-    const res = await fetch(`https://back-end-crm-project.vercel.app/api/company`, {
+    const res = await fetch(`${API_BASE_URL}/api/company`, {
       method: "PUT",
       headers: {
         "Authorization": `Bearer ${token}` // ✅ Bearer مش Baerer

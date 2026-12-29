@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "@/lib/api";
+
 // services/installmentPlan.service.ts
 import type {
   InstallmentPlan,
@@ -5,7 +7,7 @@ import type {
   UpdateInstallmentPlanDto,
 } from "@/types/installmentPlan";
 
-const BASE_URL = `https://back-end-crm-project.vercel.app/api/installmentPlan/`;
+const BASE_URL = `${API_BASE_URL}/api/installmentPlan/`;
 
 export async function getAllInstallments(): Promise<InstallmentPlan[]> {
   try {

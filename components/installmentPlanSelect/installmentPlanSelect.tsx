@@ -1,9 +1,10 @@
 "use client"
 
+import { API_BASE_URL } from "@/lib/api";
 import { useState, useEffect } from "react"
 import Cookies from "js-cookie"
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/installmentPlan"
+const BASE_URL = `${API_BASE_URL}/api/installmentPlan`
 
 interface InstallmentPlan {
     _id: string;

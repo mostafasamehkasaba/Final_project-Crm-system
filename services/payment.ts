@@ -1,6 +1,8 @@
+import { API_BASE_URL } from "@/lib/api";
+
 import { IPayment } from "@/interfaces/payment";
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/payments";
+const BASE_URL = `${API_BASE_URL}/api/payments`;
 
 export const getAllPayments = async (token: string): Promise<IPayment[]> => {
   try {

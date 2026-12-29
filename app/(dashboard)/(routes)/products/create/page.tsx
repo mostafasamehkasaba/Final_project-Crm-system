@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Property } from "@/types/properites";
@@ -37,7 +38,7 @@ async function createProperty(formData: FormData): Promise<void> {
   const token = Cookies.get("admin_token");
 
   const res = await fetch(
-    "https://back-end-crm-project.vercel.app/api/properties/addproperity",
+    `${API_BASE_URL}/api/properties/addproperity`,
     {
       method: "POST",
       headers: {

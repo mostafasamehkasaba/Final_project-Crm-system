@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Property } from "@/types/properites";
@@ -37,7 +38,7 @@ async function updatePropertyData(
   formDataToSend: FormData,
 ): Promise<void> {
   const res = await fetch(
-    `https://back-end-crm-project.vercel.app/api/properties/${id}`,
+    `${API_BASE_URL}/api/properties/${id}`,
     {
       method: "PATCH",
       headers: {
@@ -56,7 +57,7 @@ async function addPropertyImage(id: string, imageFile: File): Promise<void> {
   const fd = new FormData();
   fd.append("images", imageFile);
   const res = await fetch(
-    `https://back-end-crm-project.vercel.app/api/properties/${id}/images`,
+    `${API_BASE_URL}/api/properties/${id}/images`,
     {
       method: "POST",
       headers: {

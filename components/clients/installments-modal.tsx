@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { Client } from "@/interfaces/client.interface";
 import { X } from "lucide-react";
 import Cookies from "js-cookie";
@@ -32,7 +33,7 @@ export default function InstallmentsModal({
 
       // 1. جلب الفاتورة
       const invoiceRes = await fetch(
-        `https://back-end-crm-project.vercel.app/api/invoice/customer/${client._id}`,
+        `${API_BASE_URL}/api/invoice/customer/${client._id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -50,7 +51,7 @@ export default function InstallmentsModal({
 
       // 2. إنشاء Stripe Checkout Session
       const checkoutRes = await fetch(
-        "https://back-end-crm-project.vercel.app/api/payments/checkout",
+        `${API_BASE_URL}/api/payments/checkout`,
         {
           method: "POST",
           headers: {

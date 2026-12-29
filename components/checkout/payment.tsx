@@ -23,7 +23,7 @@
 //       }
 
 //       const res = await fetch(
-//         "https://back-end-crm-project.vercel.app/api/payments/checkout",
+//         "https://back-end-crm-project-3umz.vercel.app/api/payments/checkout",
 //         {
 //           method: "POST",
 //           headers: {

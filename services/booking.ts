@@ -1,6 +1,8 @@
+import { API_BASE_URL } from "@/lib/api";
+
 import Cookies from "js-cookie";
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/bookings";
+const BASE_URL = `${API_BASE_URL}/api/bookings`;
 
 export interface ICreateBooking {
   property_id: string;

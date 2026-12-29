@@ -1,6 +1,8 @@
+import { API_BASE_URL } from "@/lib/api";
+
 import { IInvoice } from "@/interfaces/invoice";
 
-const BASE_URL = "https://back-end-crm-project.vercel.app/api/invoice";
+const BASE_URL = `${API_BASE_URL}/api/invoice`;
 
 // 1. تعريف الـ Interface الخاص بالبيانات المرسلة لإنشاء الفاتورة (بديل any)
 export interface ICreateInvoiceBody {

@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useRef } from "react";
 import { io, Socket } from "socket.io-client";
 
@@ -7,7 +8,7 @@ let socket: Socket | null = null;
 
 export const getSocket = () => {
   if (!socket) {
-    socket = io("https://back-end-crm-project.vercel.app", {
+    socket = io(`${API_BASE_URL}`, {
       transports: ["websocket"],
     });
 

@@ -1,8 +1,10 @@
+import { API_BASE_URL } from "@/lib/api";
+
 import { Client, CreateClientInput } from '@/interfaces/client.interface';
 import Cookies from 'js-cookie';
 
 export async function getClients(filterType: 'all' | 'debt' | 'paid'): Promise<Client[]> {
-  const baseUrl = 'https://back-end-crm-project.vercel.app/api/clients';
+  const baseUrl = `${API_BASE_URL}/api/clients`;
   let url: string;
 
   if (filterType === 'all') {
@@ -60,7 +62,7 @@ export async function createClient(data: CreateClientInput): Promise<boolean> {
 
   try {
     const response = await fetch(
-      'https://back-end-crm-project.vercel.app/api/clients/addclient',
+      `${API_BASE_URL}/api/clients/addclient`,
       {
         method: 'POST',
         headers,
@@ -100,7 +102,7 @@ export async function deleteClient(clientId: string): Promise<boolean> {
   try {
    
     const response = await fetch(
-      `https://back-end-crm-project.vercel.app/api/clients/deleteclient/${clientId}`,
+      `${API_BASE_URL}/api/clients/deleteclient/${clientId}`,
       {
         method: 'DELETE',
         headers,
