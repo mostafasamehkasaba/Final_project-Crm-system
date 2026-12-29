@@ -31,9 +31,9 @@ export const updatedCompantInfo = async (token: string, formData: FormData) => {
     })
 
     if (!res.ok) {
-      const error = await res.json()
+      const error = await res.json().catch(() => ({}))
       console.error("PUT error:", error)
-      throw new Error(error.message)
+      throw new Error(error.error || error.message || "فشل حفظ الإعدادات")
     }
 
     const data = await res.json()

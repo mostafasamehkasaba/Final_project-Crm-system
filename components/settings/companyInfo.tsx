@@ -78,7 +78,8 @@ export default function CompanyInfo() {
       setSuccessMsg("تم حفظ الإعدادات بنجاح ✓")
       setIsEditing(false)
     } catch (error) {
-      setErrorMsg("حدث خطأ أثناء الحفظ، حاول مرة أخرى")
+      const message = error instanceof Error && error.message ? error.message : "حدث خطأ أثناء الحفظ، حاول مرة أخرى"
+      setErrorMsg(message)
     } finally {
       setIsSaving(false)
     }
